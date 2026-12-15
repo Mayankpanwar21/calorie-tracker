@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json"><title>Reply KPI</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151f33;--line:#2b3a56;--muted:#9ba9c2;--text:#f4f7ff;--blue:#8da2ff;--green:#59d7a2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#1a2948,#0b1020 48%,#090d17);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(25px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.app{max-width:520px;margin:auto;padding:18px 0 24px}.top,.head,.meta{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:11px;letter-spacing:1.5px;font-weight:800;color:#b5c3e8}.date,.muted{color:var(--muted);font-size:12px;margin-top:5px}.clock,.tag{background:#1c3450;color:#8fe3bf;border-radius:30px;padding:8px 11px;font-size:11px;font-weight:750}h1{font-size:29px;letter-spacing:-.8px;margin:23px 0 4px}.subtitle{font-size:13px;color:var(--muted);margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.tile,.panel{background:#151f33;border:1px solid var(--line);border-radius:18px}.tile{padding:13px}.label{font-size:10px;color:var(--muted);font-weight:750;letter-spacing:.4px}.value{font-size:25px;font-weight:850;margin-top:6px;font-variant-numeric:tabular-nums}.hint{font-size:10px;color:var(--muted);margin-top:3px}.panel{padding:17px;margin-top:12px;background:linear-gradient(145deg,#192640,#131c2e)}.head strong{font-size:14px}.tag{font-size:10px;padding:6px 9px;color:#d0d9ff;background:#29385b}.time{font-size:12px;color:var(--muted);margin-top:7px}.counter{display:flex;align-items:center;justify-content:center;gap:22px;padding:21px 0}.count{font-size:70px;line-height:1;font-weight:850;letter-spacing:-4px;text-align:center;font-variant-numeric:tabular-nums}.of{text-align:center;font-size:11px;color:var(--muted);margin-top:5px}.round{height:48px;width:48px;border:1px solid #485a7c;border-radius:50%;background:#293957;color:white;font-size:25px}.bar{height:8px;border-radius:20px;background:#2b3953;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8da2ff,#59d7a2);transition:width .15s}.meta{font-size:11px;color:var(--muted);margin:8px 0 15px}.add{width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(100deg,#9aabff,#748cf7);color:#10182c;font-size:15px;font-weight:850}.links{display:flex;justify-content:center;gap:24px;margin-top:10px}.quiet{border:0;background:transparent;color:#b2bfd5;padding:8px;font-size:12px}.hours{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:13px}.hour{padding:11px;border-radius:12px;text-align:left;color:var(--text);background:#101a2b;border:1px solid var(--line)}.hour.active{border-color:var(--blue);background:#243452}.hour.done{border-color:#34785e}.hourrow{display:flex;justify-content:space-between;gap:5px;font-size:11px;font-weight:750}.hour small{display:block;color:var(--muted);font-size:10px;margin-top:6px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.stat{background:#101a2b;padding:11px;border-radius:12px}.stat b{display:block;font-size:19px;margin-top:5px}.stat span{font-size:10px;color:var(--muted)}.day{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:10px;color:var(--muted)}.dayname{width:66px}.track{height:7px;background:#2b3953;border-radius:20px;overflow:hidden;flex:1}.track i{display:block;height:100%;background:var(--blue)}.daytotal{width:42px;text-align:right}.foot{text-align:center;color:#7f8da7;font-size:10px;line-height:1.5;margin:16px 8px}
+@media(min-width:460px){.kpis{grid-template-columns:repeat(4,1fr)}.tile{padding:11px}.value{font-size:21px}}
+</style></head>
+<body><main class="app">
+<header class="top"><div><div class="brand">UPCOMERS · SUPPORT KPI</div><div class="date" id="date">Today</div></div><div class="clock" id="clock">IST · --:--</div></header>
+<h1>Reply dashboard</h1><p class="subtitle">8 replies per hour · 2:30 PM – 10:30 PM</p>
+<section class="kpis">
+<div class="tile"><div class="label">TODAY'S REPLIES</div><div class="value" id="today">0</div><div class="hint">Daily target: 64</div></div>
+<div class="tile"><div class="label">DAILY KPI</div><div class="value" id="dailyPct">0%</div><div class="hint" id="left">64 replies remaining</div></div>
+<div class="tile"><div class="label">HOURLY AVERAGE</div><div class="value" id="hourAvg">0.0</div><div class="hint">Replies per shift hour</div></div>
+<div class="tile"><div class="label">ALL-TIME REPLIES</div><div class="value" id="allTotal">0</div><div class="hint" id="daysCount">0 tracked days</div></div>
+</section>
+<section class="panel">
+<div class="head"><strong>Live hour counter</strong><span class="tag" id="badge">SELECT HOUR</span></div><div class="time" id="range">2:30 PM – 3:30 PM</div>
+<div class="counter"><button class="round" id="minus" aria-label="Subtract">−</button><div><div class="count" id="count">0</div><div class="of">of 8 replies</div></div><button class="round" id="plus" aria-label="Add">+</button></div>
+<div class="bar"><span id="progress"></span></div><div class="meta"><span id="remaining">8 replies to go</span><span id="percent">0%</span></div>
+<button class="add" id="add">＋ &nbsp; Count a reply</button><div class="links"><button class="quiet" id="undo">Undo last</button><button class="quiet" id="reset">Reset this hour</button></div>
+</section>
+<section class="panel"><div class="head"><strong>Today's hourly breakdown</strong><span class="tag">64 TARGET</span></div><div class="hours" id="hours"></div></section>
+<section class="panel"><div class="head"><strong>Performance stats</strong><span class="tag">ALL TIME</span></div>
+<div class="stats"><div class="stat"><span>Average replies / day</span><b id="avgDay">0.0</b></div><div class="stat"><span>Best day</span><b id="best">0</b></div><div class="stat"><span>Average KPI completion</span><b id="avgKpi">0%</b></div><div class="stat"><span>Days target achieved</span><b id="hitDays">0</b></div></div><div id="history"></div>
+</section><p class="foot">Saved on this device in this browser. Select any hour to adjust its count. Daily history starts when you first use the dashboard.</p>
+</main>
+<script>
+(()=>{'use strict';
+const KEY='upcomers-reply-kpi-v2',TARGET=8,START=870;let db=load(),selected=active();
+function load(){try{let v=JSON.parse(localStorage.getItem(KEY));return v&&v.days?v:{days:{}}}catch(e){return {days:{}}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Could not save data. Check browser storage settings.')}}
+function parts(){let p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(x=>o[x.type]=x.value);return o}
+function key(){let p=parts();return p.year+'-'+p.month+'-'+p.day}
+function day(k=key()){if(!db.days[k])db.days[k]={hours:Array(8).fill(0)};if(!Array.isArray(db.days[k].hours))db.days[k].hours=Array(8).fill(0);return db.days[k]}
+function nowMin(){let p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return +p.find(x=>x.type==='hour').value*60 + +p.find(x=>x.type==='minute').value}
+function active(){return Math.max(0,Math.min(7,Math.floor((nowMin()-START)/60)))}
+function inside(){return nowMin()>=START&&nowMin()<START+480}
+function time(m){let h=Math.floor(m/60),a=h>=12?'PM':'AM';return (h%12||12)+':'+String(m%60).padStart(2,'0')+' '+a}
+function span(i){return time(START+i*60)+' – '+time(START+(i+1)*60)}
+function sum(a){return a.reduce((x,y)=>x+(+y||0),0)}
+function $(id){return document.getElementById(id)}
+function render(){
+let d=day(),a=d.hours.map(x=>Math.max(0,+x||0)),n=sum(a),p=Math.min(100,Math.round(n/64*100)),c=a[selected],cp=Math.min(100,Math.round(c/8*100));
+$('today').textContent=n;$('dailyPct').textContent=p+'%';$('left').textContent=n>=64?'Daily target reached':(64-n)+' replies remaining';$('hourAvg').textContent=(n/8).toFixed(1);$('range').textContent=span(selected);$('count').textContent=c;$('progress').style.width=cp+'%';$('remaining').textContent=c>=8?'Hourly target reached':(8-c)+' replies to go';$('percent').textContent=cp+'%';$('badge').textContent=c>=8?'TARGET HIT':selected===active()&&inside()?'CURRENT HOUR':'HOUR '+(selected+1);
+$('hours').innerHTML=a.map((v,i)=>'<button type="button" class="hour '+(i===selected?'active ':'')+(v>=8?'done':'')+'" data-i="'+i+'"><span class="hourrow"><span>'+span(i)+'</span><span>'+v+'/8</span></span><small>'+(v>=8?'✓ Target reached':v===0?'Not started':(8-v)+' replies left')+'</small></button>').join('');
+let entries=Object.keys(db.days).sort(),rows=entries.map(k=>({k,n:sum(day(k).hours)})),all=rows.reduce((x,r)=>x+r.n,0),days=rows.length,best=rows.reduce((x,r)=>Math.max(x,r.n),0),avg=days?all/days:0,kpi=days?rows.reduce((x,r)=>x+Math.min(100,r.n/64*100),0)/days:0;
+$('allTotal').textContent=all;$('daysCount').textContent=days+' tracked days';$('avgDay').textContent=avg.toFixed(1);$('best').textContent=best;$('avgKpi').textContent=Math.round(kpi)+'%';$('hitDays').textContent=rows.filter(r=>r.n>=64).length;
+$('history').innerHTML=rows.slice(-5).reverse().map(r=>'<div class="day"><span class="dayname">'+r.k.slice(5)+'</span><span class="track"><i style="width:'+Math.min(100,r.n/64*100)+'%"></i></span><span class="daytotal">'+r.n+'/64</span></div>').join('');
+$('date').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'short'}).format(new Date());
+}
+function change(n){let a=day().hours;a[selected]=Math.max(0,(+a[selected]||0)+n);save();render()}
+$('add').addEventListener('click',()=>change(1));$('plus').addEventListener('click',()=>change(1));$('minus').addEventListener('click',()=>change(-1));$('undo').addEventListener('click',()=>change(-1));$('reset').addEventListener('click',()=>{if(confirm('Reset this hour to zero?')){day().hours[selected]=0;save();render()}});
+$('hours').addEventListener('click',e=>{let b=e.target.closest('[data-i]');if(b){selected=+b.dataset.i;render()}});
+function tick(){if(!db.days[key()]){day();save()}if(inside())selected=active();$('clock').textContent='IST · '+new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date());render()}
+day();save();tick();setInterval(tick,15000);
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script></body></html>
