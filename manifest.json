@@ -1,1 +1,13 @@
-{"name":"Calorie Tracker","short_name":"Calories","start_url":"./","scope":"./","display":"standalone","background_color":"#f5f7fb","theme_color":"#173b67","description":"Private offline calorie and deficit tracker","icons":[{"src":"icon.svg","sizes":"180x180","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "Upcomers Reply KPI",
+  "short_name": "Reply KPI",
+  "description": "Hourly reply counter and daily support KPI dashboard",
+  "start_url": "/calorie-tracker/",
+  "scope": "/calorie-tracker/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    { "src": "/calorie-tracker/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
