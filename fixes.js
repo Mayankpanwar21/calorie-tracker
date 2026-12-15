@@ -1,1 +1,0 @@
-// Compatibility file. Core tracker logic lives in app.js.
